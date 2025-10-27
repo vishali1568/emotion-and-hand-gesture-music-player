@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up - Gesture Music Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+  <div class="auth-container">
+    <h1 class="auth-title">Gesture Music Player</h1>
+    <h2 class="auth-subtitle">Create your account</h2>
+
+    <form id="signupForm">
+      <div class="auth-message" id="authMessage"></div>
+
+      <div class="input-group">
+        <input type="text" id="signupName" placeholder="Full Name" required>
+      </div>
+
+      <div class="input-group">
+        <input type="email" id="signupEmail" placeholder="Email" required>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="signupPassword" placeholder="Password" required>
+      </div>
+
+      <button type="submit" class="auth-btn">Sign Up</button>
+
+      <p class="auth-switch">
+        Already have an account? <a href="index.html">Login</a>
+      </p>
+    </form>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

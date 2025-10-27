@@ -1,0 +1,238 @@
+/* ---------- Global ---------- */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: url('music-bgwallpaper.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #eee;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- Header / Player ---------- */
+header {
+  width: 100%;
+  padding: 12px 20px;
+  background: rgba(29, 185, 84, 0.9);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(10px);
+}
+
+main {
+  margin: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.player {
+  text-align: center;
+  background: rgba(30, 30, 30, 0.85);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+  max-width: 600px;
+  width: 100%;
+  transition: transform 0.3s ease;
+}
+.player:hover { transform: translateY(-5px); }
+
+.player img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 20px;
+  border: 2px solid #1db954;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+  transition: transform 0.3s ease-in-out;
+}
+
+.player img.playing {
+  transform: scale(1.05);
+}
+
+.track-info h2 {
+  margin: 5px 0;
+  font-size: 1.5rem;
+  color: #1db954;
+}
+.track-info p {
+  margin: 2px 0;
+  opacity: 0.8;
+  font-size: 0.95rem;
+}
+
+/* ---------- Controls ---------- */
+.controls {
+  margin: 20px 0;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+}
+
+.btn-circle {
+  background: #1db954;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 22px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.btn-circle:hover { background: #17a74a; transform: scale(1.1); }
+
+.volume {
+  margin: 12px 0;
+}
+.volume input { width: 220px; }
+
+/* ---------- Playlist ---------- */
+.playlist-section {
+  margin-top: 22px;
+  text-align: left;
+}
+.playlist-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #444;
+  border-radius: 12px;
+  background: rgba(0,0,0,0.5);
+}
+.playlist-section li {
+  padding: 12px;
+  border-bottom: 1px solid #333;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s;
+}
+.playlist-section li:hover { background: #333; }
+
+/* Styled file button */
+.file-btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background: #1db954;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.25s;
+  margin-bottom: 10px;
+  border: 2px solid #17a74a;
+}
+.file-btn:hover {
+  background: #17a74a;
+  box-shadow: 0 0 15px #1db95488;
+  transform: translateY(-3px);
+}
+
+/* ---------- Status ---------- */
+.status {
+  margin-top: 18px;
+  font-size: 14px;
+  opacity: 0.85;
+  text-shadow: 0 0 6px rgba(0,0,0,0.5);
+}
+
+/* Hide webcam & overlay (debug only) */
+#webcam, #overlay { display: none; }
+
+/* ---------- Virtual Cursor ---------- */
+#virtual-cursor {
+  position: fixed;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 3px solid #1db954;
+  background: rgba(0,0,0,0.3);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#cursor-ring {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.6);
+  transform: scale(0);
+  transition: transform 0.1s linear;
+}
+
+/* ---------- Auth/Login Page ---------- */
+.auth-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: url('music-bgwallpaper.jpg') no-repeat center center/cover;
+}
+
+.auth-container {
+  background: rgba(18,18,18,0.9);
+  padding: 40px 35px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+  text-align: center;
+  width: 360px;
+}
+
+.auth-title {
+  font-size: 2rem;
+  color: #1db954;
+  margin-bottom: 10px;
+}
+
+.auth-subtitle {
+  font-size: 1rem;
+  color: #ccc;
+  margin-bottom: 25px;
+}
+
+.input-group { margin-bottom: 20px; }
+.input-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  background: #2a2a2a;
+  color: #eee;
+  transition: all 0.2s;
+}
+.input-group input:focus {
+  background: #1db9541a;
+  box-shadow: 0 0 8px #1db95466;
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 12px;
+  background: #1db954;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.auth-btn:hover {
+  background: #17a74a;
+  box-shadow: 0 0 15px #1db95488;
+  transform: translateY(-2px);
+}

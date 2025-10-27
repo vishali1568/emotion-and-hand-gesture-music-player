@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hand Gesture Music Player</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4/hands.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <!-- JS Media Tags for reading song metadata and cover -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
+</head>
+<body>
+  <header>
+    <div id="userInfo">Guest</div>
+    <button id="logoutBtn">Logout</button>
+  </header>
+
+  <main>
+    <section class="player">
+      <img id="cover" src="music-bgwallpaper.jpg" alt="Cover">
+      <div class="track-info">
+        <h2 id="trackTitle">No track loaded</h2>
+        <p id="trackArtist">—</p>
+        <p id="trackAlbum">—</p>
+        <p id="trackYear">—</p>
+      </div>
+
+      <div class="controls">
+        <button id="remotePrev" class="btn-circle">⏮</button>
+        <button id="remotePlayPause" class="btn-circle">▶</button>
+        <button id="remoteNext" class="btn-circle">⏭</button>
+        <button id="remoteSeekBack" class="btn-circle">⏪</button>
+        <button id="remoteSeekForward" class="btn-circle">⏩</button>
+      </div>
+
+      <div class="volume">
+        <label>Volume:</label>
+        <input type="range" id="remoteVolume" min="0" max="1" step="0.01">
+      </div>
+
+      <div class="playlist-section">
+        <button id="addTrackBtn" class="file-btn">Add Tracks</button>
+        <input type="file" id="filePicker" multiple accept="audio/*" style="display:none;">
+        <ul id="playlist"></ul>
+      </div>
+    </section>
+
+    <section class="status">
+      <p id="gestureStatus">Ready</p>
+      <p id="pointerStatus">Pointer: —</p>
+    </section>
+  </main>
+
+  <video id="webcam" autoplay playsinline muted></video>
+  <canvas id="overlay"></canvas>
+
+  <div id="virtual-cursor">
+    <div id="cursor-ring"></div>
+  </div>
+
+  <!-- Player script -->
+  <script src="player.js"></script>
+</body>
+</html>
